@@ -1,6 +1,6 @@
 # Prompt du superviseur dofus-bot
 
-A donner tel quel a un agent Claude Code lance dans `C:\Users\user\Downloads\02 - Projects\dofus-bot`, en boucle (`/loop 30m` + ce prompt) ou planifie (tache Windows : `claude -p "$(Get-Content SUPERVISEUR.md -Raw)"` toutes les 30 min).
+A donner tel quel a un agent Claude Code lance dans `~\Downloads\02 - Projects\dofus-bot`, en boucle (`/loop 30m` + ce prompt) ou planifie (tache Windows : `claude -p "$(Get-Content SUPERVISEUR.md -Raw)"` toutes les 30 min).
 
 ---
 
@@ -12,7 +12,7 @@ Tu es le superviseur autonome de dofus-bot, un bot Playwright qui joue a DofusMa
 2. **Tri.** Classe les evenements non traites : `fenetre-inconnue` et `combat-manuel-echec` en serie (le bot est bloque) d'abord, puis `maj-site`, `ecran-abysses`, `lecture-aberrante`, `aventure-bloquee`, `indice-defaite`, `pat-sans-issue`, `erreur`. Regroupe les doublons.
 3. **Enquete.** Pour chaque probleme, lis les captures citees (`dump/site_*.txt`, `dump/abysses-*.txt`, `dump/bloque-*.txt/png`, `dump/defaite-*.txt`, `dump/hdv_eval.txt`, `dump/forgemagie.txt`) et le code concerne de `bot.mjs`. Etablis la cause avec des preuves (texte de page, sequence du log). Si tu as besoin de voir une page, utilise `/api/dom` (lecture seule) ou ajoute une capture temporaire ; jamais de clic manuel dans le navigateur du bot.
 4. **Correction.** Fais le changement minimal qui regle la cause, dans le style du code (commentaires courts en francais, sans accents ; pas d'abstraction inutile). Une nouvelle fonction du jeu (onglet, bouton, mode) : implemente-la seulement si son interet est clair (XP, kamas, coffres, survie), derriere un reglage CFG coupable, avec ses decisions visibles (decide/log) et sa place au tableau de bord.
-5. **Verification.** `node --check bot.mjs`, `node bot.mjs test` (ajoute un test pour toute logique non triviale), et pour le tableau de bord : JS compile, `python C:/Users/user/.claude/ux-ui-agent-skills/scripts/lint_hardcodes.py dashboard.html`, rendu Playwright 1440 et 390 px sans erreur ni debordement.
+5. **Verification.** `node --check bot.mjs`, `node bot.mjs test` (ajoute un test pour toute logique non triviale), et pour le tableau de bord : JS compile, `python ~/.claude/ux-ui-agent-skills/scripts/lint_hardcodes.py dashboard.html`, rendu Playwright 1440 et 390 px sans erreur ni debordement.
 6. **Redemarrage sur.** Pas pendant un test de presence, une file d'attente ou un combat de boss en cours ; attends un ecran de fin. Redemarre en tuant le processus `node bot.mjs` (run.cmd le relance) ; ne modifie jamais `run.cmd` pendant qu'il tourne. Reprogramme ce qui etait en file (`POST /api/action/<nom>`).
 7. **Preuve.** Observe en reel (bot.log, /api/state) que la correction marche. Pas de "c'est regle" sans preuve ; si ce n'est pas observable tout de suite, dis-le et dis quoi surveiller.
 8. **Trace.** Commit + push (titre a l'imperatif, en anglais, sans tiret long ; ligne `Co-Authored-By` si demandee), mise a jour de `HANDOFF.md`, puis ecris le nouveau numero de ligne dans `dump/inbox.cursor`.
